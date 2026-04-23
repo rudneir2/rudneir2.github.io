@@ -1,0 +1,176 @@
+---
+layout: post
+title: "Driving Operational Usage of the Microsoft Security Portals"
+subtitle: "A daily, weekly, and monthly cadence for Defender, Purview, and Entra"
+date: 2026-04-23
+author: "Rud"
+categories: [security, microsoft, operations]
+tags: [defender-xdr, microsoft-purview, entra-id, secops, identity-governance, dlp, insider-risk, conditional-access]
+---
+
+If you deploy Microsoft Security but only open the portals when an alert screams loud enough, you are leaving most of the investment on the table. The value is not in the license — it is in the **rhythm**: a repeatable cadence of daily, weekly, and monthly activities that turns three console tabs into a real security operations practice.
+
+This post distills the cadence I recommend to the customers I work with, across the three portals they should know by heart: **Microsoft Defender XDR**, **Microsoft Purview**, and the **Microsoft Entra admin center**. Every activity below links to the official Microsoft Learn documentation so you can start tomorrow.
+
+## Why cadence beats tooling
+
+Security products don't fail because they're misconfigured — they fail because nobody looks at them. The antidote is cadence:
+
+- **Daily activities** compress mean-time-to-detect. Incidents, risky sign-ins, DLP hits — these all decay in value within hours.
+- **Weekly activities** catch drift. Posture erodes quietly: a new legacy-auth app, a broken DLP policy, a stalled Secure Score.
+- **Monthly (and quarterly) activities** keep governance honest. Privilege, access certifications, and baselines need a deliberate cycle, not a one-time project.
+
+Treat these three cadences as a pipeline. Daily operators feed data to weekly reviewers, who feed decisions to the monthly governance ritual.
+
+## The three portals at a glance
+
+| Portal | Primary job | What lives here |
+|---|---|---|
+| [Microsoft Defender XDR](https://security.microsoft.com/) | Detect & respond | Incidents, alerts, hunting, endpoint/email/identity/cloud-app telemetry |
+| [Microsoft Purview](https://purview.microsoft.com/) | Protect & govern data | Sensitivity labels, DLP, Insider Risk, eDiscovery, Records |
+| [Microsoft Entra admin center](https://entra.microsoft.com/) | Secure identity | Conditional Access, PIM, Identity Protection, access reviews |
+
+Nothing here is ambiguous — each portal owns a different question. Defender answers *"is someone attacking me?"*. Purview answers *"is my data behaving?"*. Entra answers *"is the right person getting the right access?"*.
+
+---
+
+## Defender XDR — the SecOps cadence
+
+### Daily in Defender
+
+Treat the [Incidents queue](https://learn.microsoft.com/en-us/defender-xdr/incident-queue) as your homepage. Opening it every morning is non-negotiable.
+
+- **Triage Incidents end-to-end** across MDE / MDO / MDI / MDA — this is the single pane for correlated detections. Start with the [incident response playbook](https://learn.microsoft.com/en-us/defender-xdr/incidents-overview).
+- **Review endpoint health** — device health, sensor health, AV health. Unhealthy endpoints silently erode your protection. See [device health reports](https://learn.microsoft.com/en-us/defender-endpoint/device-health-reports).
+- **Manage phish & malware submissions** — check Defender for Office 365 [submissions and user reports](https://learn.microsoft.com/en-us/defender-office-365/submissions-admin). The feedback loop trains the classifier and blocks repeat campaigns.
+- **Triage identity alerts** via [ITDR in Defender](https://learn.microsoft.com/en-us/defender-for-identity/) — identity-driven attacks move in hours.
+- **Scan Defender for Cloud Apps** — new OAuth grants and [shadow IT discovery](https://learn.microsoft.com/en-us/defender-cloud-apps/discovered-apps) shift daily.
+- **Take response actions** when needed: [isolate, collect package, live response, AV scan](https://learn.microsoft.com/en-us/defender-endpoint/respond-machine-alerts).
+- **Run targeted [advanced hunting](https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-overview) queries** on fresh telemetry — proactive detection catches what signatures miss.
+
+### Weekly in Defender
+
+Zoom out from individual incidents to trends and posture.
+
+- **[Microsoft Secure Score](https://learn.microsoft.com/en-us/defender-xdr/microsoft-secure-score)** — review deltas, recommendations, and top actions.
+- **Top exposed assets & [attack surface](https://learn.microsoft.com/en-us/defender-vulnerability-management/tvm-exposure-score)** — pivot from vulnerabilities to exploitable paths.
+- **[Threat analytics reports](https://learn.microsoft.com/en-us/defender-xdr/threat-analytics)** — new active campaigns and whether you're exposed.
+- **Review [custom detection rules](https://learn.microsoft.com/en-us/defender-xdr/custom-detections-overview)** — tune for noise, validate coverage.
+- **Email protection posture** — [anti-phishing, Safe Links, Safe Attachments](https://learn.microsoft.com/en-us/defender-office-365/mdo-deployment-guide) policy drift.
+- **Vulnerability management** — open critical CVEs, patch compliance, [exposure score](https://learn.microsoft.com/en-us/defender-vulnerability-management/tvm-exposure-score) trend.
+
+### Monthly in Defender
+
+The monthly pass is about discipline — tuning, retrospectives, and tabletop.
+
+- **[Automated investigation & response (AIR)](https://learn.microsoft.com/en-us/defender-xdr/m365d-autoir) review** — approval patterns, false positive rate, automation level.
+- **Response playbook refresh** — update runbooks against real incidents from the last month.
+- **Detection coverage retrospective** — MITRE ATT&CK mapping, gaps, [custom detection tuning](https://learn.microsoft.com/en-us/defender-xdr/custom-detections-overview).
+- **Tabletop exercise** — walk through a scenario (ransomware, BEC, identity compromise) using [incident response guidance](https://learn.microsoft.com/en-us/security/operations/incident-response-overview).
+- **KPI review** — MTTD, MTTR, containment rate, analyst workload.
+
+---
+
+## Purview — the data cadence
+
+### Daily in Purview
+
+Daily Purview work focuses on *data in motion* — the signals that mean information may have left somewhere it shouldn't.
+
+- **Triage [DLP alerts](https://learn.microsoft.com/en-us/purview/dlp-alerts-dashboard-learn)** across Exchange, Teams, SharePoint, OneDrive, and Endpoint. Every DLP hit is a potential exposure event.
+- **Review [Insider Risk alerts](https://learn.microsoft.com/en-us/purview/insider-risk-management-alerts)** — the indicators are most useful before exfiltration completes.
+- **Endpoint DLP** — review [endpoint policy matches](https://learn.microsoft.com/en-us/purview/endpoint-dlp-learn-about) (copy to USB, print, upload). The endpoint is the last line.
+- **Monitor [Message Encryption (OME)](https://learn.microsoft.com/en-us/purview/ome) activity** — who is reading encrypted mail, and where.
+- **Review [trainable classifier](https://learn.microsoft.com/en-us/purview/trainable-classifiers-overview) matches** on sensitive-labeled content — validates that auto-labeling is landing correctly.
+- **Manage [eDiscovery holds](https://learn.microsoft.com/en-us/purview/ediscovery-create-holds)** — apply or release on demand; these are time-sensitive and auditable.
+
+### Weekly in Purview
+
+- **[Sensitivity label](https://learn.microsoft.com/en-us/purview/sensitivity-labels) coverage review** — label application rate by workload, unlabeled-but-sensitive content.
+- **[DLP policy effectiveness](https://learn.microsoft.com/en-us/purview/dlp-policy-tips-reference)** — false-positive ratio, override rate, user feedback.
+- **[Insider Risk policy tuning](https://learn.microsoft.com/en-us/purview/insider-risk-management-policies)** — review triggering events, indicator weights, false positives.
+- **[Communication Compliance](https://learn.microsoft.com/en-us/purview/communication-compliance) review** — new policy hits on harassment, regulated content, IP leakage.
+- **[Information Protection reports](https://learn.microsoft.com/en-us/purview/data-classification-overview)** — label activities, policy matches, content explorer trends.
+- **Records management** — [disposition reviews](https://learn.microsoft.com/en-us/purview/disposition) due this week.
+
+### Monthly in Purview
+
+- **[Adaptive Protection](https://learn.microsoft.com/en-us/purview/insider-risk-management-adaptive-protection) review** — confirm that elevated-risk users are actually being enforced through DLP and Conditional Access.
+- **[Auto-labeling policy](https://learn.microsoft.com/en-us/purview/apply-sensitivity-label-automatically) tune** — expand or narrow by workload based on simulation results.
+- **[Data Loss Prevention](https://learn.microsoft.com/en-us/purview/dlp-learn-about-dlp) policy audit** — coverage gaps, workload drift, business feedback loop.
+- **Purview health & audit coverage** — confirm [audit log](https://learn.microsoft.com/en-us/purview/audit-solutions-overview) retention, long-term retention, [data connectors](https://learn.microsoft.com/en-us/purview/compliance-extensibility).
+- **eDiscovery retrospective** — close out completed matters, audit review set exports, update custodian list.
+
+---
+
+## Entra — the identity cadence
+
+### Daily in Entra
+
+Identity attacks compress into hours. These daily touchpoints catch risky sign-ins and stale privileged access before an adversary leverages them.
+
+- **[Identity Protection](https://learn.microsoft.com/en-us/entra/id-protection/howto-identity-protection-investigate-risk)** — review risky users and risky sign-ins; confirm or dismiss.
+- **[Sign-in logs](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/concept-sign-ins)** — scan for legacy auth, unusual locations, MFA failures. Telemetry gold.
+- **[PIM activations](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-how-to-activate-role)** — monitor just-in-time privileged role activations and approval workflow.
+- **[Audit logs](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/concept-audit-logs)** — review directory changes: new apps, consent grants, role assignments. Consent phishing is the modern initial access.
+- **[App consent & OAuth](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/manage-consent-requests)** — review pending admin consent requests and recent user consents. Every OAuth grant is a new persistent path.
+- **Break-glass watch** — confirm no unauthorized use of [emergency access accounts](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-emergency-access).
+
+### Weekly in Entra
+
+- **[Conditional Access](https://learn.microsoft.com/en-us/entra/identity/conditional-access/overview) policy review** — new blocks, exclusions, report-only signals.
+- **[MFA registration](https://learn.microsoft.com/en-us/entra/identity/authentication/howto-authentication-methods-activity) health** — rollout coverage, authentication methods adoption, phishing-resistant methods.
+- **[Privileged role assignments](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-configure)** — net-new eligible or active role holders; investigate every single one.
+- **[Entitlement Management](https://learn.microsoft.com/en-us/entra/id-governance/entitlement-management-overview)** — pending access requests, expiring assignments.
+- **[Authentication methods policy](https://learn.microsoft.com/en-us/entra/identity/authentication/concept-authentication-methods-manage)** — drift, legacy methods still enabled.
+- **[Sign-in log anomaly hunting](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/howto-analyze-sign-ins)** — impossible travel, token replay, device-code flow abuse.
+
+### Monthly (and quarterly) in Entra
+
+The identity governance cycle. Privileged roles, access certifications, and policy baselines all operate on a 30–90 day rhythm.
+
+- **[PIM role review](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-resource-roles-renew-extend)** — review all eligible and permanent role assignments; remove unused eligibility.
+- **[Privileged access reviews](https://learn.microsoft.com/en-us/entra/id-governance/create-access-review-pim)** — run access reviews on privileged roles, groups, and apps.
+- **[Guest access review](https://learn.microsoft.com/en-us/entra/external-id/b2b-quickstart-add-guest-users-portal)** — review guest users, external collaboration settings, cross-tenant access.
+- **[Conditional Access baseline](https://learn.microsoft.com/en-us/entra/identity/conditional-access/plan-conditional-access) diff** — compare your CA policies to Microsoft's current baseline guidance.
+- **Stale users & devices** — disable inactive users, retire stale devices, review MFA registration rate.
+- **Quarterly: [audit log export](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/howto-integrate-activity-logs-with-azure-monitor-logs) validation** — confirm export to Sentinel / SIEM and retention window.
+
+---
+
+## Entra security best practices (the part people skip)
+
+Most deployments cover the portal basics but skip the governance hardening. These eight practices separate a "deployed" tenant from a defended one:
+
+1. **Phishing-resistant MFA for all admins.** FIDO2 / Windows Hello / device-bound passkeys. See [authentication strengths](https://learn.microsoft.com/en-us/entra/identity/authentication/concept-authentication-strengths).
+2. **PIM for every privileged role.** No standing Global Admins. JIT activation with approval + MFA. Start with the [PIM deployment plan](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-deployment-plan).
+3. **Break-glass accounts, tested.** Two accounts, excluded from Conditional Access (except a hardened policy), monitored in Sentinel. [Guidance here](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-emergency-access).
+4. **Conditional Access with baseline + user risk + sign-in risk.** Block legacy auth, require compliant device for admin workloads, require phishing-resistant MFA for privileged roles. See the [CA architecture guidance](https://learn.microsoft.com/en-us/entra/identity/conditional-access/plan-conditional-access).
+5. **Access reviews on every privileged group and app.** Quarterly at minimum. [Setup here](https://learn.microsoft.com/en-us/entra/id-governance/create-access-review).
+6. **Entitlement Management for app access.** Catalogs, access packages, approval workflows, automatic expiration. [Overview](https://learn.microsoft.com/en-us/entra/id-governance/entitlement-management-overview).
+7. **App consent governance.** Admin consent workflow on, publisher-verified apps only for risky permissions. [Consent guidance](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/configure-admin-consent-workflow).
+8. **Cross-tenant access policies, explicit.** No implicit trust to every Entra tenant on the internet. [Configure cross-tenant access](https://learn.microsoft.com/en-us/entra/external-id/cross-tenant-access-overview).
+
+---
+
+## Building the muscle
+
+Don't try to run all of this in week one. Layer it in:
+
+- **Week 1 — Defender Daily.** Open Incidents every morning for five days. Nothing else.
+- **Week 2 — Add Purview Daily.** DLP + Insider Risk triage joins your morning routine.
+- **Week 3 — Add Entra Daily.** Risky users + sign-in logs + PIM activations.
+- **Week 4 — Turn on Weekly.** Pick one day (Thursday works well) for all nine weekly activities.
+- **Month 2 — Turn on Monthly.** Block a half-day on the last Friday. Governance items, retrospectives, tabletop.
+
+The whole cadence is 45 minutes a day plus a half-day a week and a half-day a month. In return, you get incident detection in the hour it matters, data exposure caught at the first hop, and a governance trail that stands up in audit.
+
+## The takeaway
+
+Defender, Purview, and Entra already know what's wrong in your tenant. They just need somebody to look — on a schedule. That's the practice. That's the product.
+
+Everything above is linked back to Microsoft Learn so you can go deep on any single activity. If one of these nine cadence buckets is missing from your team's week, start there.
+
+---
+
+*This post is a companion to the "Driving Operational Usage" deck I share with customers. If you want the slides, reach out.*
